@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package email;
+
+option go_package = "protos/emailpb";
+service EmailService {
+  rpc SendWelcomeEmail(WelcomeEmailRequest) returns (WelcomeEmailResponse);
+}
+
+message WelcomeEmailRequest {
+  string email = 1;
+  string name = 2;
+}
+
+message WelcomeEmailResponse {
+  bool sent = 1;
+}
