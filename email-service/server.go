@@ -14,7 +14,7 @@ type EmailServer struct {
     emailpb.UnimplementedEmailServiceServer
 }
 
-// Implement the SendWelcomeEmail RPC
+
 func (s *EmailServer) SendWelcomeEmail(ctx context.Context, req *emailpb.WelcomeEmailRequest) (*emailpb.WelcomeEmailResponse, error) {
     fmt.Println("Sending welcome email to:", req.Email)
     return &emailpb.WelcomeEmailResponse{Sent: true}, nil

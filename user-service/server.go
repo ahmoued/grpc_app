@@ -19,7 +19,7 @@ type UserServer struct {
     emailClient emailpb.EmailServiceClient
 }
 
-// CreateUser RPC
+
 func (s *UserServer) CreateUser(ctx context.Context, req *userpb.CreateUserRequest) (*userpb.CreateUserResponse, error) {
     user := &userpb.User{
         Id:    uuid.NewString(),
@@ -28,8 +28,8 @@ func (s *UserServer) CreateUser(ctx context.Context, req *userpb.CreateUserReque
     }
     s.users = append(s.users, user)
 
-    // Call email service
-    _, err := s.emailClient.SendWelcomeEmail(ctx, &emailpb.WelcomeEmailRequest{
+
+	_, err := s.emailClient.SendWelcomeEmail(ctx, &emailpb.WelcomeEmailRequest{
         Email: user.Email,
         Name:  user.Name,
     })
@@ -40,7 +40,7 @@ func (s *UserServer) CreateUser(ctx context.Context, req *userpb.CreateUserReque
     return &userpb.CreateUserResponse{User: user}, nil
 }
 
-// ListUsers RPC
+
 func (s *UserServer) ListUsers(req *userpb.ListUsersRequest, stream userpb.UserService_ListUsersServer) error {
     for _, user := range s.users {
         if err := stream.Send(user); err != nil {
@@ -51,8 +51,8 @@ func (s *UserServer) ListUsers(req *userpb.ListUsersRequest, stream userpb.UserS
 }
 
 func main() {
-    // Connect to Email service
-    conn, err := grpc.Dial("localhost:50052", grpc.WithInsecure())
+
+	conn, err := grpc.Dial("localhost:50052", grpc.WithInsecure())
     if err != nil {
         log.Fatal(err)
     }
